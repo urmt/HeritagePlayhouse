@@ -1,0 +1,703 @@
+/* ============================================================
+   HERITAGE PLAYHOUSE — Full Cast Audio Plays
+   Style: proscenium stage, red velvet drapes, gilded arch,
+   gold serif type on deep charcoal-navy.
+   ============================================================ */
+
+:root{
+  --ground:#12151C;
+  --ground-2:#0D1015;
+  --panel:#1A1F2B;
+  --panel-2:#212736;
+
+  --drape:#8E1B1B;
+  --drape-lit:#B53030;
+  --drape-deep:#4A0D0D;
+
+  --gold:#C9A227;
+  --gold-light:#E8C87A;
+  --gold-deep:#8A6A1E;
+  --gold-shadow:#5C420F;
+
+  --cream:#F5EFE2;
+  --cream-dim:#C9C2B4;
+
+  --frame:clamp(14px,3.4vw,54px);   /* side drape width */
+  --valance:clamp(30px,4.4vw,62px); /* top valance height */
+
+  --font-display:"Cinzel",Georgia,"Times New Roman",serif;
+  --font-body:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-size:clamp(17px,1.15vw,19px);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{max-width:100%;display:block}
+a{color:var(--gold-light);text-decoration:none}
+a:hover{color:#fff}
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:700;
+  color:var(--gold-light);
+  line-height:1.15;
+  letter-spacing:.02em;
+  margin:0 0 .5em;
+}
+
+p{margin:0 0 1em}
+
+/* ============================================================
+   THE PROSCENIUM FRAME  (fixed stage surround)
+   ============================================================ */
+
+.stage-frame{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  pointer-events:none;
+}
+
+/* --- top valance: red velvet with scalloped lower edge --- */
+.stage-frame .valance{
+  position:absolute;top:0;left:0;right:0;
+  height:var(--valance);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--drape-deep) 0px,
+      var(--drape) 10px,
+      var(--drape-lit) 18px,
+      var(--drape) 26px,
+      var(--drape-deep) 38px);
+  box-shadow:0 6px 18px rgba(0,0,0,.6), inset 0 -14px 22px rgba(0,0,0,.45);
+}
+.stage-frame .valance::after{           /* scallop row hanging below */
+  content:"";
+  position:absolute;left:0;right:0;top:100%;
+  height:16px;
+  background:
+    radial-gradient(circle at 50% 0,
+      var(--drape-lit) 0 13px,
+      var(--drape) 13px 15px,
+      transparent 16px) 0 0/32px 16px repeat-x;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));
+}
+.stage-frame .valance::before{         /* gold trim band */
+  content:"";
+  position:absolute;left:0;right:0;bottom:-3px;height:4px;
+  background:linear-gradient(180deg,var(--gold-light),var(--gold) 45%,var(--gold-shadow));
+  z-index:2;
+}
+
+/* --- side drapes --- */
+.stage-frame .drape{
+  position:absolute;top:0;bottom:0;
+  width:var(--frame);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--drape-deep) 0px,
+      var(--drape) 9px,
+      var(--drape-lit) 15px,
+      var(--drape) 21px,
+      var(--drape-deep) 31px);
+  box-shadow:inset 0 0 34px rgba(0,0,0,.62);
+}
+.stage-frame .drape.left{left:0;box-shadow:inset -16px 0 30px rgba(0,0,0,.55)}
+.stage-frame .drape.right{right:0;box-shadow:inset 16px 0 30px rgba(0,0,0,.55)}
+
+/* --- gold columns hugging the inside edge of each drape --- */
+.stage-frame .column{
+  position:absolute;top:0;bottom:0;
+  width:clamp(7px,1.2vw,16px);
+  background:linear-gradient(90deg,
+    var(--gold-shadow) 0%,
+    var(--gold-deep) 18%,
+    var(--gold-light) 42%,
+    var(--gold) 58%,
+    var(--gold-deep) 82%,
+    var(--gold-shadow) 100%);
+  box-shadow:0 0 14px rgba(201,162,39,.28);
+}
+.stage-frame .column.left{left:var(--frame)}
+.stage-frame .column.right{right:var(--frame)}
+
+/* --- thin gold rule framing the viewport opening --- */
+.stage-frame .rule{
+  position:absolute;
+  top:var(--valance);bottom:0;
+  left:calc(var(--frame) + clamp(7px,1.2vw,16px));
+  right:calc(var(--frame) + clamp(7px,1.2vw,16px));
+  border:1px solid rgba(201,162,39,.34);
+  border-top:none;
+}
+
+/* push page content inside the frame */
+.page{
+  padding:
+    calc(var(--valance) + 16px)
+    calc(var(--frame) + clamp(7px,1.2vw,16px) + 14px)
+    0;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.site-nav{
+  position:sticky;top:var(--valance);z-index:50;
+  display:flex;align-items:center;gap:1.2rem;
+  flex-wrap:wrap;
+  padding:.7rem clamp(.6rem,2vw,1.6rem);
+  margin:0 auto;max-width:var(--maxw);
+  background:rgba(13,16,21,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(201,162,39,.35);
+}
+
+.brand{display:flex;align-items:center;gap:.7rem;margin-right:auto}
+.brand img{
+  height:46px;width:auto;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+}
+.brand .brand-text{
+  font-family:var(--font-display);
+  font-size:.82rem;letter-spacing:.24em;
+  color:var(--gold-light);text-transform:uppercase;
+  line-height:1.3;
+}
+.brand .brand-text small{
+  display:block;font-size:.6rem;letter-spacing:.3em;
+  color:var(--cream-dim);font-family:var(--font-body);
+}
+
+.nav-links{display:flex;gap:.15rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;
+  font-family:var(--font-display);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--cream-dim);
+  padding:.5rem .62rem;border-radius:3px;
+  transition:color .2s,background .2s;
+}
+.nav-links a:hover{color:var(--gold-light);background:rgba(201,162,39,.12)}
+.nav-links a[aria-current="page"]{color:var(--gold-light);background:rgba(201,162,39,.18)}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--font-display);
+  font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.72rem 1.3rem;border-radius:3px;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  background:transparent;
+  cursor:pointer;
+  transition:all .22s ease;
+}
+.btn:hover{
+  background:var(--gold);color:#171205;
+  box-shadow:0 0 22px rgba(201,162,39,.4);
+}
+.btn.solid{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#171205;border-color:var(--gold-light)}
+.btn.solid:hover{filter:brightness(1.1);box-shadow:0 0 26px rgba(232,200,122,.45)}
+.btn.ghost{border-color:rgba(245,239,226,.4);color:var(--cream)}
+.btn.ghost:hover{background:rgba(245,239,226,.1);color:#fff;border-color:var(--cream)}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+
+/* ============================================================
+   HERO — landing page
+   ============================================================ */
+
+.hero{
+  position:relative;
+  max-width:var(--maxw);margin:0 auto;
+  padding:clamp(2.5rem,7vh,5rem) clamp(1rem,4vw,3rem) clamp(2rem,5vh,3.5rem);
+  text-align:center;
+}
+.hero .kicker{
+  font-family:var(--font-display);
+  font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.1rem;
+}
+.hero h1{
+  font-size:clamp(2.1rem,6.2vw,5rem);
+  font-weight:900;
+  letter-spacing:.04em;
+  margin-bottom:.12em;
+  overflow-wrap:break-word;
+  background:linear-gradient(180deg,#FBF3DE 0%,var(--gold-light) 38%,var(--gold) 72%,var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  text-shadow:0 0 60px rgba(201,162,39,.22);
+}
+.hero .sub{
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,2.4vw,1.5rem);
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cream);
+  margin:.4em 0 .2em;
+}
+.hero .tag{
+  font-size:1.05rem;font-style:italic;color:var(--cream-dim);
+  max-width:44ch;margin:1.1rem auto 0;
+}
+
+/* ornamental divider — mirrors the logo's flourish */
+.flourish{
+  display:flex;align-items:center;justify-content:center;
+  gap:.7rem;margin:1.6rem auto;max-width:420px;
+}
+.flourish::before,.flourish::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.flourish span{
+  width:9px;height:9px;transform:rotate(45deg);
+  background:var(--gold-light);
+  box-shadow:0 0 12px rgba(232,200,122,.7);
+}
+
+/* ============================================================
+   VIDEO SHOWCASE
+   ============================================================ */
+
+.showcase{
+  max-width:var(--maxw);margin:0 auto;
+  padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,2rem);
+  display:grid;
+  grid-template-columns:minmax(240px,300px) 1fr;
+  gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:center;
+}
+.showcase .copy h2{font-size:clamp(1.5rem,3.4vw,2.4rem)}
+.showcase .copy p{color:var(--cream-dim);font-size:1.05rem}
+
+/* portrait "screen on stage" frame for the Short */
+.screen{
+  position:relative;
+  background:var(--ground-2);
+  padding:12px;
+  border:2px solid var(--gold);
+  border-radius:6px;
+  box-shadow:0 0 0 6px rgba(92,66,15,.5), 0 24px 60px rgba(0,0,0,.65);
+}
+.screen::before{
+  content:"";
+  position:absolute;inset:-14px;
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:10px;pointer-events:none;
+}
+.screen iframe{
+  display:block;width:100%;
+  aspect-ratio:9/16;
+  border:0;border-radius:3px;background:#000;
+}
+.screen .caption{
+  text-align:center;
+  font-family:var(--font-display);
+  font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);padding-top:.7rem;
+}
+
+/* ============================================================
+   THEATER CARD GRID (landing)
+   ============================================================ */
+
+.section{max-width:var(--maxw);margin:0 auto;padding:clamp(2rem,5vw,3.5rem) clamp(1rem,4vw,2rem)}
+
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 .9rem;
+}
+.section-head{text-align:center;margin-bottom:clamp(1.5rem,4vw,2.6rem)}
+.section-head h1,.section-head h2{font-size:clamp(1.6rem,4vw,2.7rem)}
+.section-head p{color:var(--cream-dim);max-width:56ch;margin:0 auto}
+
+.theater-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:clamp(1rem,2.5vw,1.8rem);
+}
+
+.theater-card{
+  position:relative;display:flex;flex-direction:column;
+  border:1px solid rgba(201,162,39,.45);
+  border-radius:5px;overflow:hidden;
+  background:var(--panel);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s;
+}
+/* the scene is its own 16:9 band so the silhouette is not dwarfed by sky */
+.theater-card .scene{
+  position:relative;inset:auto;flex:none;
+  aspect-ratio:16/9;
+}
+.theater-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease,filter .3s;
+  filter:brightness(.72) saturate(.95);
+}
+.theater-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 35%,transparent 45%,rgba(0,0,0,.4));
+}
+.theater-card .label{
+  position:relative;z-index:2;
+  padding:1rem .9rem 1.1rem;text-align:center;
+  background:linear-gradient(180deg,#171C26,#12151C);
+  border-top:1px solid rgba(201,162,39,.38);
+}
+.theater-card .label h3{
+  margin:0;font-size:clamp(1.05rem,2.2vw,1.4rem);
+  letter-spacing:.1em;text-transform:uppercase;
+  text-shadow:0 2px 14px rgba(0,0,0,.9);
+}
+.theater-card .label span{
+  display:block;font-size:.78rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-top:.35rem;
+  font-family:var(--font-display);
+}
+.theater-card:hover{transform:translateY(-6px);border-color:var(--gold-light);box-shadow:0 22px 46px rgba(0,0,0,.65)}
+.theater-card:hover img{transform:scale(1.06);filter:brightness(.9) saturate(1.05)}
+.theater-card .scene{transition:transform .5s ease,filter .3s;filter:brightness(.9) saturate(.96)}
+.theater-card:hover .scene{transform:scale(1.06);filter:brightness(1.05) saturate(1.06)}
+.theater-card:hover .label h3{color:#fff}
+
+/* ============================================================
+   THEATER SUB-PAGE HERO
+   ============================================================ */
+
+.theater-hero{
+  position:relative;max-width:var(--maxw);margin:0 auto;
+  min-height:clamp(440px,52vh,560px);
+  display:grid;place-items:center;text-align:center;
+  border:1px solid rgba(201,162,39,.4);
+  border-radius:6px;overflow:hidden;
+  background:var(--panel);
+}
+.theater-hero img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;filter:brightness(.5);
+}
+.theater-hero .scene{filter:brightness(.92) saturate(1.02)}
+.theater-hero .veil{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 55% at center,rgba(18,21,28,.62) 0%,rgba(18,21,28,0) 100%),
+    linear-gradient(180deg,rgba(18,21,28,.35) 0%,rgba(18,21,28,0) 30%,rgba(18,21,28,.55) 100%);
+}
+.theater-hero .hero-inner{position:relative;z-index:2;padding:clamp(2rem,6vw,4rem) 1.5rem}
+.theater-hero .presents{
+  font-family:var(--font-display);
+  font-size:clamp(.62rem,1.5vw,.8rem);
+  letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.9rem;
+}
+.theater-hero h1{
+  font-size:clamp(2.1rem,7vw,4.6rem);
+  font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+  background:linear-gradient(180deg,#FBF3DE,var(--gold-light) 42%,var(--gold) 78%,var(--gold-deep));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 50px rgba(201,162,39,.25);
+  margin-bottom:.2em;
+}
+.theater-hero .blurb{
+  font-size:1.08rem;font-style:italic;color:var(--cream);
+  max-width:52ch;margin:0 auto;
+}
+
+/* ============================================================
+   EPISODE CARDS
+   ============================================================ */
+
+.episode-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:clamp(1rem,2.4vw,1.6rem);
+}
+
+.episode{
+  display:flex;flex-direction:column;
+  background:var(--panel);
+  border:1px solid rgba(201,162,39,.28);
+  border-radius:5px;overflow:hidden;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.episode:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.episode .art{position:relative;aspect-ratio:1/1;background:var(--ground-2);overflow:hidden}
+.episode .art img{width:100%;height:100%;object-fit:cover}
+.episode .art .dur{
+  position:absolute;right:.5rem;bottom:.5rem;
+  background:rgba(13,16,21,.9);
+  border:1px solid rgba(201,162,39,.5);
+  color:var(--gold-light);
+  font-family:var(--font-display);font-size:.7rem;
+  padding:.15rem .45rem;border-radius:3px;letter-spacing:.05em;
+}
+.episode .body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.episode .body h3{
+  font-size:1.02rem;margin-bottom:.4rem;line-height:1.3;
+  color:var(--cream);
+}
+.episode .body .meta{
+  font-family:var(--font-display);
+  font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.6rem;flex:none;
+}
+.episode .body p{
+  font-size:.95rem;color:var(--cream-dim);
+  margin-bottom:0;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.episode .links{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:auto;padding-top:.9rem}
+.episode .links a{
+  font-family:var(--font-display);
+  font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.42rem .7rem;border-radius:3px;
+  border:1px solid rgba(201,162,39,.5);color:var(--gold-light);
+  transition:all .2s;
+}
+.episode .links a:hover{background:var(--gold);color:#171205;border-color:var(--gold)}
+.episode .body h3 a{color:inherit;text-decoration:none}
+.episode .body h3 a:hover{color:var(--gold-light);text-decoration:underline}
+.episode-more{padding-top:.4rem}
+
+/* ============================================================
+   OPENING SOON
+   ============================================================ */
+
+.coming-soon{
+  text-align:center;
+  border:1px dashed rgba(201,162,39,.5);
+  border-radius:6px;
+  padding:clamp(2.2rem,6vw,4rem) 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(201,162,39,.09),transparent 62%),
+    var(--panel);
+}
+.coming-soon .stamp{
+  display:inline-block;
+  font-family:var(--font-display);
+  font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold);
+  padding:.42rem 1rem;border-radius:3px;margin-bottom:1.3rem;
+}
+.coming-soon h2{font-size:clamp(1.5rem,4vw,2.3rem)}
+.coming-soon p{color:var(--cream-dim);max-width:52ch;margin:0 auto 1.6rem}
+
+/* ============================================================
+   PLATFORM CTA BAND
+   ============================================================ */
+
+.cta-band{
+  max-width:var(--maxw);margin:clamp(2rem,5vw,3.5rem) auto;
+  padding:clamp(2rem,5vw,3.2rem) clamp(1.2rem,4vw,3rem);
+  text-align:center;
+  background:
+    linear-gradient(180deg,rgba(142,27,27,.30),rgba(26,31,43,.6));
+  border-top:1px solid rgba(201,162,39,.45);
+  border-bottom:1px solid rgba(201,162,39,.45);
+}
+.cta-band h2{font-size:clamp(1.4rem,3.6vw,2.2rem)}
+.cta-band p{color:var(--cream);max-width:54ch;margin:0 auto}
+.cta-band .btn-row{justify-content:center}
+
+/* ============================================================
+   ABOUT / PROCESS
+   ============================================================ */
+
+.prose{max-width:760px;margin:0 auto;padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,2rem)}
+.prose h2{font-size:clamp(1.4rem,3.4vw,2.1rem);margin-top:2rem}
+.prose p{color:var(--cream-dim)}
+
+.process{list-style:none;counter-reset:step;margin:1.6rem 0 0;padding:0}
+.process li{
+  counter-increment:step;
+  position:relative;
+  padding:0 0 1.5rem 3.4rem;
+  border-left:1px solid rgba(201,162,39,.35);
+  margin-left:1.1rem;
+}
+.process li:last-child{border-left-color:transparent;padding-bottom:.4rem}
+.process li::before{
+  content:counter(step);
+  position:absolute;left:-1.15rem;top:-.15rem;
+  width:2.3rem;height:2.3rem;
+  display:grid;place-items:center;
+  font-family:var(--font-display);font-size:.85rem;font-weight:700;
+  color:#171205;
+  background:linear-gradient(180deg,var(--gold-light),var(--gold));
+  border-radius:50%;
+  box-shadow:0 0 0 4px var(--ground),0 0 18px rgba(201,162,39,.4);
+}
+.process li h3{
+  font-size:1.02rem;margin-bottom:.25rem;color:var(--gold-light);
+}
+.process li p{margin:0;font-size:.98rem;color:var(--cream-dim)}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+
+.contact-form{
+  max-width:560px;margin:1.6rem auto 0;
+  background:var(--panel);
+  border:1px solid rgba(201,162,39,.4);
+  border-radius:6px;
+  padding:clamp(1.3rem,4vw,2.2rem);
+}
+.field{margin-bottom:1.1rem}
+.field label{
+  display:block;
+  font-family:var(--font-display);
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.45rem;
+}
+.field input,.field textarea{
+  width:100%;
+  background:var(--ground-2);
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:3px;
+  color:var(--cream);
+  font-family:var(--font-body);font-size:1rem;
+  padding:.7rem .8rem;
+}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--gold-light);
+  box-shadow:0 0 0 3px rgba(201,162,39,.18);
+}
+.field textarea{min-height:130px;resize:vertical}
+.form-note{font-size:.88rem;color:var(--cream-dim);margin-top:.9rem;text-align:center}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.site-footer{
+  margin-top:clamp(2.5rem,6vw,4rem);
+  border-top:1px solid rgba(201,162,39,.4);
+  background:var(--ground-2);
+  padding:clamp(2rem,5vw,3rem) clamp(1rem,4vw,2rem) clamp(3.5rem,7vw,4.5rem);
+}
+.footer-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;
+  gap:clamp(1.5rem,4vw,3rem);
+}
+.site-footer h4{
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+}
+.site-footer p,.site-footer li{color:var(--cream-dim);font-size:.95rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.5rem}
+.site-footer a{color:var(--cream-dim)}
+.site-footer a:hover{color:var(--gold-light)}
+.footer-brand img{height:clamp(110px,18vw,160px);width:auto;margin-bottom:1rem}
+.copyright{
+  max-width:var(--maxw);margin:2rem auto 0;
+  padding-top:1.4rem;
+  border-top:1px solid rgba(201,162,39,.22);
+  font-size:.85rem;color:rgba(201,194,180,.7);
+  text-align:center;
+}
+
+/* ============================================================
+   SCENE ART  (CSS/SVG stage artwork — swap for real art later)
+   Each .scene sits behind a card/hero; .motif is a dark
+   silhouette anchored to the stage floor.
+   ============================================================ */
+
+.scene{
+  position:absolute;inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 78%, rgba(255,220,150,.30), transparent 70%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 52%, var(--sky-3) 100%);
+}
+.scene::after{                    /* theatrical floor line */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));
+}
+.scene .motif{
+  position:absolute;left:0;right:0;bottom:0;
+  width:100%;height:82%;
+  fill:var(--silhouette,#0A0C11);
+  stroke:var(--silhouette,#0A0C11);
+  opacity:.94;
+}
+.scene .stars{                    /* scattered pin-lights */
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%,rgba(255,255,255,.85),transparent),
+    radial-gradient(1.5px 1.5px at 78% 16%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1px 1px at 46% 11%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1.5px 1.5px at 88% 34%,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 28% 40%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1.5px 1.5px at 62% 27%,rgba(255,255,255,.65),transparent);
+  opacity:var(--stars,0);
+}
+
+/* --- six theater palettes --- */
+.scene--mystery  {--sky-1:#0B1220;--sky-2:#1D2B3D;--sky-3:#3A4756;--stars:.7}
+.scene--family   {--sky-1:#1B2A4A;--sky-2:#3D4E7A;--sky-3:#7A6A8F;--stars:.5}
+.scene--wisdom   {--sky-1:#1A1408;--sky-2:#4A3616;--sky-3:#8A6524;--stars:.25}
+.scene--adventure{--sky-1:#101A26;--sky-2:#2E4258;--sky-3:#8A6A3E;--stars:.35}
+.scene--scifi    {--sky-1:#05070F;--sky-2:#141B3D;--sky-3:#2C1B45;--stars:.95}
+.scene--historical{--sky-1:#1C1206;--sky-2:#4E3418;--sky-3:#A87032;--stars:.3}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width:900px){
+  .showcase{grid-template-columns:1fr;text-align:center}
+  .showcase .screen{max-width:320px;margin:0 auto;order:-1}
+  .showcase .copy .btn-row{justify-content:center}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--frame:clamp(8px,2.4vw,16px);--valance:26px}
+  .stage-frame .column{display:none}
+  .stage-frame .rule{left:var(--frame);right:var(--frame)}
+  .page{padding-left:calc(var(--frame) + 8px);padding-right:calc(var(--frame) + 8px)}
+  .brand img{height:36px}
+  .brand .brand-text{display:none}
+  .nav-links{width:100%;justify-content:center;gap:0}
+  .nav-links a{font-size:.64rem;padding:.45rem .42rem;letter-spacing:.08em}
+  .footer-inner{grid-template-columns:1fr}
+  .process li{padding-left:2.8rem}
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}

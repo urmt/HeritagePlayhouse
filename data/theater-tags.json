@@ -1,0 +1,25 @@
+{
+  "$comment": [
+    "Manual tagging rules for Substack episodes. build.py reads the RSS feed,",
+    "cleans each title (everything after the first '|' is dropped), then assigns",
+    "a theater in this order:",
+    "  1. overrides   - exact cleaned title match, wins outright",
+    "  2. rules       - case-insensitive regex tested against cleaned + raw title",
+    "  3. default_theater - used when nothing matches (null = landing page only)",
+    "Episodes that match nothing are listed on the landing page and reported as",
+    "a warning during the build so a rule can be added."
+  ],
+  "default_theater": null,
+  "rules": [
+    { "pattern": "sherlock|holmes|moriarty|watson|baker street", "theater": "mystery" },
+    { "pattern": "inferno|dante|purgatorio|paradiso|divine comedy", "theater": "wisdom" },
+    { "pattern": "aesop|fable|pooh|peter pan|alice in wonderland|mother goose|fairy tale", "theater": "family" },
+    { "pattern": "marco polo|magellan|captain cook|treasure island|twenty thousand|jules verne|defoe|crusoe", "theater": "adventure" },
+    { "pattern": "wells|verne|orwell|frankenstein|shelfley|foundation|robot|astronaut|space", "theater": "scifi" },
+    { "pattern": "plato|aristotle|seneca|marcus aurelius|confucius|kahlil gibran|pascal|bacon|essays", "theater": "wisdom" },
+    { "pattern": "tacitus|caesar|herodotus|thucydides|plutarch|revolution|civil war|napoleon|victoria|ancient rome|egypt", "theater": "historical" }
+  ],
+  "overrides": {
+    "His Last Bow": "mystery"
+  }
+}
