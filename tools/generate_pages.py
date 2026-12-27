@@ -208,7 +208,7 @@ def page(title: str, desc: str, active: str, body: str, canonical: str) -> str:
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://heritageplayhouse.github.io/assets/logo.jpeg">
+<meta property="og:image" content="https://urmt.github.io/HeritagePlayhouse/assets/logo.jpeg">
 <meta name="theme-color" content="#12151C">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,7 +342,7 @@ def build_index() -> str:
         "Heritage Playhouse — Full Cast Audio Plays",
         "Heritage Playhouse brings timeless literature to life through immersive full-cast audio "
         "plays with karaoke-style read-along text and story-matched imagery.",
-        "index", body, "https://heritageplayhouse.github.io/")
+        "index", body, "https://urmt.github.io/HeritagePlayhouse/")
 
 
 # ---------------------------------------------------------------- theater pages
@@ -406,7 +406,7 @@ def build_theater(key: str, name: str, href: str, now: bool) -> str:
   </section>"""
     return page(f"{name} — Heritage Playhouse",
                 f"{BLURBS[key]} Full-cast audio plays presented by Heritage Playhouse.",
-                key, body, f"https://heritageplayhouse.github.io/{href}")
+                key, body, f"https://urmt.github.io/HeritagePlayhouse/{href}")
 
 
 # ---------------------------------------------------------------- about
@@ -464,12 +464,12 @@ def build_about() -> str:
     <p>Press, partnerships and everything else &mdash; send a message and it will reach us.
       We do not publish an email address.</p>
 
-    <form class="contact-form" action="https://usebasin.com/f/YOUR_FORM_ID" method="POST">
+    <form class="contact-form" action="https://usebasin.com/f/fd0e74d03217" method="POST">
       <input type="hidden" name="_subject" value="Heritage Playhouse website — new message">
-      <input type="hidden" name="_next" value="https://heritageplayhouse.github.io/about-contact.html#sent">
+      <input type="hidden" name="_next" value="https://urmt.github.io/HeritagePlayhouse/about-contact.html#sent">
       <div class="field">
         <label for="cf-name">Name</label>
-        <input id="cf-name" name="name" type="text" required autocomplete="name">
+        <input id="cf-name" name="full_name" type="text" required autocomplete="name">
       </div>
       <div class="field">
         <label for="cf-email">Reply-to email</label>
@@ -486,7 +486,7 @@ def build_about() -> str:
   </div>"""
     return page("About & Contact — Heritage Playhouse",
                 "How Heritage Playhouse productions are made, and how to get in touch.",
-                "about", body, "https://heritageplayhouse.github.io/about-contact.html")
+                "about", body, "https://urmt.github.io/HeritagePlayhouse/about-contact.html")
 
 
 # ---------------------------------------------------------------- main

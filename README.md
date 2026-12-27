@@ -83,22 +83,22 @@ on a schedule every 6 hours so new episodes appear without a manual rebuild.
 ## Contact form
 
 The form posts to [Basin](https://usebasin.com) — a form backend with a free
-tier, no server needed. To wire it up:
+tier, no server needed. It is already wired to this project's form:
 
-1. Sign up at usebasin.com and **create a form** — you get an endpoint like
-   `https://usebasin.com/f/a1b2c3d4`.
-2. Replace `YOUR_FORM_ID` in `tools/generate_pages.py` (two places: the form
-   `action`, and the hidden `_next` field, which should point at your real
-   Pages URL — `https://<user>.github.io/<repo>/about-contact.html#sent`).
-3. Regenerate:
+- **Endpoint:** `https://usebasin.com/f/fd0e74d03217` (HTML Form Backend;
+  submissions land in the Form Studio form's Basin inbox)
+- **Fields:** `full_name`, `email`, `message`, plus hidden `_subject` and `_next`
+- **Redirect:** `_next` sends the visitor back to
+  `https://urmt.github.io/HeritagePlayhouse/about-contact.html#sent`, which
+  reveals the "Thank you" note (pure CSS — `.form-thanks:target`).
+
+If you ever recreate the form, update the `action` and `_next` values in
+`tools/generate_pages.py`, then regenerate:
 
 ```bash
 python3 tools/generate_pages.py --force
 python3 build.py
 ```
-
-The `_next` redirect lands the visitor back on the form with `#sent`, which
-reveals the "Thank you" note (pure CSS — `.form-thanks:target`).
 
 ## Artwork
 
