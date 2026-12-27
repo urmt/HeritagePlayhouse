@@ -450,7 +450,9 @@ def build_about() -> str:
     <p>Press, partnerships and everything else &mdash; send a message and it will reach us.
       We do not publish an email address.</p>
 
-    <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form class="contact-form" action="https://usebasin.com/f/YOUR_FORM_ID" method="POST">
+      <input type="hidden" name="_subject" value="Heritage Playhouse website — new message">
+      <input type="hidden" name="_next" value="https://heritageplayhouse.github.io/about-contact.html#sent">
       <div class="field">
         <label for="cf-name">Name</label>
         <input id="cf-name" name="name" type="text" required autocomplete="name">
@@ -465,6 +467,7 @@ def build_about() -> str:
       </div>
       <button class="btn solid" type="submit" style="width:100%;justify-content:center">Send message</button>
       <p class="form-note">Your address is used only to reply to you.</p>
+      <p class="form-thanks" id="sent">Thank you &mdash; your message has been sent. We will reply by email.</p>
     </form>
   </div>"""
     return page("About & Contact — Heritage Playhouse",
