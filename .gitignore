@@ -1,6 +1,5 @@
 # local build artifacts
 _site/
-data/feed-cache.xml
 
 # editors / OS
 .DS_Store

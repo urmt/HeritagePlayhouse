@@ -56,7 +56,15 @@ def load_feed(path: Path | None) -> bytes:
 
     try:
         req = urllib.request.Request(
-            FEED_URL, headers={"User-Agent": "HeritagePlayhouseBuild/1.0"})
+            FEED_URL,
+            headers={
+                # Substack intermittently 403s default library agents from
+                # cloud IPs; a browser-like header keeps the cron build alive.
+                "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                               "(KHTML, like Gecko) Chrome/120.0 Safari/537.36 "
+                               "HeritagePlayhouseBuild/1.0"),
+                "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+            })
         with urllib.request.urlopen(req, timeout=45) as resp:
             data = resp.read()
         CACHE.write_bytes(data)
