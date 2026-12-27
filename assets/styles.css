@@ -275,6 +275,39 @@ p{margin:0 0 1em}
 }
 
 /* ============================================================
+   FEATURED ARTWORK — landing page
+   ============================================================ */
+
+.featured{
+  max-width:var(--maxw);margin:0 auto;
+  padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2rem) 0;
+  text-align:center;
+}
+/* gilded frame, same language as the video "screen" */
+.featured .frame{
+  position:relative;
+  width:min(100%,520px);margin:0 auto 1.4rem;
+  padding:10px;
+  background:linear-gradient(180deg,#241A0D,#161208);
+  border:2px solid var(--gold);
+  border-radius:6px;
+  box-shadow:0 0 0 6px rgba(92,66,15,.45), 0 28px 64px rgba(0,0,0,.65);
+}
+.featured .frame::before{
+  content:"";position:absolute;inset:-14px;
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:10px;pointer-events:none;
+}
+.featured .frame img{
+  display:block;width:100%;height:auto;
+  border-radius:3px;
+}
+.featured .caption{
+  font-size:1.02rem;font-style:italic;color:var(--cream-dim);
+  max-width:46ch;margin:.5rem auto 1.2rem;
+}
+
+/* ============================================================
    VIDEO SHOWCASE
    ============================================================ */
 
