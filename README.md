@@ -57,6 +57,19 @@ python3 tools/generate_pages.py --force
 python3 build.py
 ```
 
+## Previewing locally
+
+Do **not** open `index.html` by double-clicking it — under `file://` YouTube
+shows *"Video player configuration error (Error 153)"* because the page has no
+real origin. Serve the folder over HTTP instead:
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000/
+```
+
+On GitHub Pages (real `https://` origin) the embed works normally.
+
 ## Deploying
 
 GitHub Pages via `.github/workflows/deploy.yml`, which runs on every push and
