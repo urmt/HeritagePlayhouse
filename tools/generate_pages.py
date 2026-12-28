@@ -444,7 +444,11 @@ def build_theater(key: str, name: str, href: str, now: bool) -> str:
       <a class="btn" href="{SPOTIFY}" target="_blank" rel="noopener">Listen on Spotify</a>
       <a class="btn ghost" href="{YOUTUBE}" target="_blank" rel="noopener">Follow on YouTube</a>
     </div>
-  </section>"""
+  </section>
+
+  <!-- build.py replaces the region below with this theater's full programme -->
+  <!-- LIST:{key} -->
+  <!-- /LIST:{key} -->"""
     return page(f"{name} — Heritage Playhouse",
                 f"{BLURBS[key]} Full-cast audio plays presented by Heritage Playhouse.",
                 key, body, f"https://urmt.github.io/HeritagePlayhouse/{href}")

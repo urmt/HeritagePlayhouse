@@ -1,6 +1,9 @@
 # local build artifacts
 _site/
 
+# episode cover art, downloaded fresh by build.py on every run
+assets/covers/
+
 # editors / OS
 .DS_Store
 *.swp
