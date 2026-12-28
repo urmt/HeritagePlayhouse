@@ -295,10 +295,6 @@ def build_index() -> str:
     <p class="eyebrow">Featured artwork</p>
     <h2 id="featured-h" class="sr-only">Adventure &amp; Historical Theater</h2>
     <p class="caption">Two theaters, one brushstroke &mdash; voyages of daring and the eras that shaped them.</p>
-    <div class="btn-row" style="justify-content:center">
-      <a class="btn" href="adventure-theater.html">Adventure Theater</a>
-      <a class="btn" href="historical-theater.html">Historical Theater</a>
-    </div>
   </section>
 
   <section class="showcase" aria-labelledby="example-h">
