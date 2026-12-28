@@ -127,12 +127,19 @@ BLURBS = {
     "historical": "Empires, eras and the lives that shaped the world.",
 }
 
-# Theaters whose hero is a painted poster (the artwork carries its own
-# title, so the page <h1> is kept for search engines but visually hidden).
+# Theaters with real painted artwork. Each entry has two crops:
+#   "hero" — full artwork for the theater page's framed-poster hero
+#            (the art carries its own title, so the page <h1> goes sr-only);
+#   "card" — 16:9 scene band for the landing-page card, cropped below any
+#            baked-in title (the card's label bar names the theater).
+# To give a theater real art: drop both files in assets/ and add one entry.
 POSTERS = {
-    "family": ("assets/family-theater.jpg", 1000, 1007,
-               "Family Theater artwork: three generations gathered around a table by "
-               "the fireplace, framed by red stage curtains."),
+    "family": {
+        "hero": ("assets/family-theater.jpg", 1000, 1007,
+                 "Family Theater artwork: three generations gathered around a table by "
+                 "the fireplace, framed by red stage curtains."),
+        "card": ("assets/family-card.jpg", 948, 533, ""),
+    },
 }
 
 SPOTIFY = "https://open.spotify.com/show/2A19HsAGsNovNyLHvmzpLG"
@@ -252,8 +259,15 @@ def theater_cards() -> str:
     out = []
     for key, name, href, now in THEATERS:
         status = "Now Playing" if now else "Opening Soon"
+        if key in POSTERS:
+            src, w, h, alt = POSTERS[key]["card"]
+            art = (f'<div class="scene scene--photo">'
+                   f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" '
+                   f'loading="lazy"></div>')
+        else:
+            art = scene(key)
         out.append(f"""      <a class="theater-card" href="{href}">
-        {scene(key)}
+        {art}
         <div class="label"><h3>{name}</h3><span>{status}</span></div>
       </a>""")
     return "\n\n".join(out)
@@ -392,7 +406,7 @@ def build_theater(key: str, name: str, href: str, now: bool) -> str:
                  f"  <!-- /CATALOGUE:{key} -->")
 
     if key in POSTERS:
-        src, w, h, alt = POSTERS[key]
+        src, w, h, alt = POSTERS[key]["hero"]
         hero = f"""  <section class="theater-hero poster-hero">
     <div class="hero-inner">
       <p class="presents">Heritage Playhouse Presents</p>

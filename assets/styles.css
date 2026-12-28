@@ -414,6 +414,19 @@ p{margin:0 0 1em}
 .theater-card:hover .scene{transform:scale(1.06);filter:brightness(1.05) saturate(1.06)}
 .theater-card:hover .label h3{color:#fff}
 
+/* real painted art in a card: skip the silhouette-scene treatment
+   (darkening, floor gradient, double zoom) so the painting reads true */
+.theater-card .scene--photo,
+.theater-card:hover .scene--photo{filter:none}
+.theater-card .scene--photo::after{content:none}
+.theater-card .scene--photo img,
+.theater-card:hover .scene--photo img{
+  transform:none;
+  filter:brightness(.94) saturate(1.04);
+  transition:filter .3s;
+}
+.theater-card:hover .scene--photo img{filter:brightness(1.04) saturate(1.08)}
+
 /* ============================================================
    THEATER SUB-PAGE HERO
    ============================================================ */
