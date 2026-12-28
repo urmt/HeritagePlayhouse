@@ -380,7 +380,7 @@ def programme(key: str, name: str, rows: list[dict]) -> str:
         <div class="ep-info">
           <a class="ep-title" href="{link}" target="_blank" rel="noopener">{title}</a>{meta_html}
         </div>
-        <a class="ep-open" href="{link}" target="_blank" rel="noopener">Open<span class="sr-only"> {title} on Substack</span></a>
+        <a class="ep-open" href="{link}" target="_blank" rel="noopener">Audio Only<span class="sr-only"> &mdash; {title} on Substack</span></a>
       </li>""")
 
     count = len(rows)
@@ -391,7 +391,7 @@ def programme(key: str, name: str, rows: list[dict]) -> str:
       <p>All {count} long-form {plural} in the {name}. Shorts and trailers are
         not listed here &mdash; only the complete books and stories.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn ghost" href="{SPOTIFY}" target="_blank" rel="noopener">Listen on Spotify</a>
+        <a class="btn ghost" href="{SPOTIFY}" target="_blank" rel="noopener">Watch, Listen &amp; Read Along on Spotify</a>
       </div>
     </div>
     <div class="list-tools">
