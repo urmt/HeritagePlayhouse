@@ -457,6 +457,36 @@ p{margin:0 0 1em}
   max-width:52ch;margin:0 auto;
 }
 
+/* Framed-poster hero (Family): the artwork carries its own title, so it
+   sits in a gilded frame as the centerpiece instead of the SVG scene. */
+.theater-hero.poster-hero{
+  display:block;text-align:center;
+  padding:clamp(2.2rem,5vw,3.4rem) clamp(1rem,4vw,2rem);
+  min-height:0;
+}
+.theater-hero.poster-hero .hero-inner{padding:0;max-width:640px;margin:0 auto}
+.theater-hero.poster-hero .frame{
+  position:relative;
+  width:min(100%,470px);margin:0 auto 1.5rem;
+  padding:10px;
+  background:linear-gradient(180deg,#241A0D,#161208);
+  border:2px solid var(--gold);
+  border-radius:6px;
+  box-shadow:0 0 0 6px rgba(92,66,15,.45), 0 28px 64px rgba(0,0,0,.65);
+}
+.theater-hero.poster-hero .frame::before{
+  content:"";position:absolute;inset:-14px;
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:10px;pointer-events:none;
+}
+/* beat the generic ".theater-hero img" full-bleed rule */
+.theater-hero.poster-hero .frame img{
+  position:static;inset:auto;
+  display:block;width:100%;height:auto;
+  filter:none;border-radius:3px;
+}
+.theater-hero.poster-hero .blurb{margin-bottom:1.5rem}
+
 /* ============================================================
    EPISODE CARDS
    ============================================================ */

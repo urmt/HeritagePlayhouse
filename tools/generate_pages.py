@@ -127,6 +127,14 @@ BLURBS = {
     "historical": "Empires, eras and the lives that shaped the world.",
 }
 
+# Theaters whose hero is a painted poster (the artwork carries its own
+# title, so the page <h1> is kept for search engines but visually hidden).
+POSTERS = {
+    "family": ("assets/family-theater.jpg", 1000, 1007,
+               "Family Theater artwork: three generations gathered around a table by "
+               "the fireplace, framed by red stage curtains."),
+}
+
 SPOTIFY = "https://open.spotify.com/show/2A19HsAGsNovNyLHvmzpLG"
 YOUTUBE = "https://www.youtube.com/@HeritagePlayhouseFullCast"
 SUBSTACK = "https://heritageplayhouse.substack.com/"
@@ -383,7 +391,24 @@ def build_theater(key: str, name: str, href: str, now: bool) -> str:
     catalogue = (f"  <!-- CATALOGUE:{key} -->\n{catalogue}\n"
                  f"  <!-- /CATALOGUE:{key} -->")
 
-    body = f"""  <section class="theater-hero">
+    if key in POSTERS:
+        src, w, h, alt = POSTERS[key]
+        hero = f"""  <section class="theater-hero poster-hero">
+    <div class="hero-inner">
+      <p class="presents">Heritage Playhouse Presents</p>
+      <h1 class="sr-only">{heading}</h1>
+      <div class="frame">
+        <img src="{src}" width="{w}" height="{h}" alt="{alt}">
+      </div>
+      <p class="blurb">{BLURBS[key]}</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn solid" href="{SUBSTACK}" target="_blank" rel="noopener">Subscribe on Substack</a>
+        <a class="btn" href="{SPOTIFY}" target="_blank" rel="noopener">Listen on Spotify</a>
+      </div>
+    </div>
+  </section>"""
+    else:
+        hero = f"""  <section class="theater-hero">
     {scene(key)}
     <div class="veil"></div>
     <div class="hero-inner">
@@ -391,7 +416,9 @@ def build_theater(key: str, name: str, href: str, now: bool) -> str:
       <h1>{heading}</h1>
       <p class="blurb">{BLURBS[key]}</p>
     </div>
-  </section>
+  </section>"""
+
+    body = f"""{hero}
 
 {catalogue}
 
