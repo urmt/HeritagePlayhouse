@@ -295,6 +295,7 @@ def archive_programme(archive: list[dict], tags: dict) -> dict[str, list[dict]]:
         by_theater.setdefault(theater, []).append({
             "title": title,
             "link": post.get("canonical_url") or SUBSTACK,
+            "date": (post.get("post_date") or "")[:10],
             "date_label": date_label,
             "duration": post.get("podcast_duration"),
         })
@@ -374,7 +375,7 @@ def programme(key: str, name: str, rows: list[dict]) -> str:
         meta = " · ".join(x for x in (ep["date_label"],
                                       fmt_duration(ep["duration"])) if x)
         meta_html = f'\n          <span class="ep-meta">{html.escape(meta)}</span>' if meta else ""
-        items.append(f"""      <li class="ep-row">
+        items.append(f"""      <li class="ep-row" data-date="{ep.get("date", "")}">
         <span class="ep-num" aria-hidden="true">{i:02d}</span>
         <div class="ep-info">
           <a class="ep-title" href="{link}" target="_blank" rel="noopener">{title}</a>{meta_html}
@@ -393,10 +394,78 @@ def programme(key: str, name: str, rows: list[dict]) -> str:
         <a class="btn ghost" href="{SPOTIFY}" target="_blank" rel="noopener">Listen on Spotify</a>
       </div>
     </div>
+    <div class="list-tools">
+      <input type="search" id="list-q" class="list-search" placeholder="Search episodes&hellip;"
+             aria-label="Search episodes" autocomplete="off">
+      <label class="list-sort">Sort
+        <select id="list-sort" aria-label="Sort the episode list">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="az">A&ndash;Z</option>
+          <option value="za">Z&ndash;A</option>
+        </select>
+      </label>
+      <p class="list-count" id="list-count" aria-live="polite">{count} episodes</p>
+    </div>
     <ol class="ep-list">
 {chr(10).join(items)}
     </ol>
+    <p class="list-empty" id="list-empty" hidden>No episodes match your search.</p>
+{LIST_SCRIPT}
   </section>"""
+
+
+# Plain (non-f) string: the JavaScript braces must not be eaten by an f-string.
+LIST_SCRIPT = """
+    <script>
+    (function () {
+      var list = document.querySelector(".ep-list");
+      if (!list) return;
+      var base = Array.prototype.slice.call(list.children);
+      var q = document.getElementById("list-q");
+      var sel = document.getElementById("list-sort");
+      var out = document.getElementById("list-count");
+      var empty = document.getElementById("list-empty");
+      var pad = String(base.length).length;
+      function titleOf(r) {
+        var t = r.querySelector(".ep-title");
+        return t ? t.textContent : r.textContent;
+      }
+      function apply() {
+        var term = (q.value || "").trim().toLowerCase();
+        var mode = sel.value;
+        var vis = base.filter(function (r) {
+          return !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+        });
+        if (mode === "old") {
+          vis.sort(function (a, b) {
+            return (a.dataset.date || "") < (b.dataset.date || "") ? -1 : 1;
+          });
+        } else if (mode === "az") {
+          vis.sort(function (a, b) { return titleOf(a).localeCompare(titleOf(b)); });
+        } else if (mode === "za") {
+          vis.sort(function (a, b) { return titleOf(b).localeCompare(titleOf(a)); });
+        }
+        var hidden = base.filter(function (r) { return vis.indexOf(r) === -1; });
+        vis.concat(hidden).forEach(function (r, i) {
+          if (i < vis.length) {
+            r.hidden = false;
+            r.querySelector(".ep-num").textContent =
+              String(i + 1).padStart(pad, "0");
+          } else {
+            r.hidden = true;
+          }
+          list.appendChild(r);
+        });
+        out.textContent = vis.length === base.length
+          ? base.length + " episodes"
+          : vis.length + " of " + base.length + " episodes";
+        empty.hidden = vis.length > 0;
+      }
+      q.addEventListener("input", apply);
+      sel.addEventListener("change", apply);
+    })();
+    </script>"""
 
 
 def catalogue(key: str, name: str, episodes: list[dict]) -> str:

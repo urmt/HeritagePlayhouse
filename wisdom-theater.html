@@ -179,8 +179,21 @@
         <a class="btn ghost" href="https://open.spotify.com/show/2A19HsAGsNovNyLHvmzpLG" target="_blank" rel="noopener">Listen on Spotify</a>
       </div>
     </div>
+    <div class="list-tools">
+      <input type="search" id="list-q" class="list-search" placeholder="Search episodes&hellip;"
+             aria-label="Search episodes" autocomplete="off">
+      <label class="list-sort">Sort
+        <select id="list-sort" aria-label="Sort the episode list">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="az">A&ndash;Z</option>
+          <option value="za">Z&ndash;A</option>
+        </select>
+      </label>
+      <p class="list-count" id="list-count" aria-live="polite">2 episodes</p>
+    </div>
     <ol class="ep-list">
-      <li class="ep-row">
+      <li class="ep-row" data-date="2026-12-22">
         <span class="ep-num" aria-hidden="true">01</span>
         <div class="ep-info">
           <a class="ep-title" href="https://heritageplayhouse.substack.com/p/the-inferno-modern-english-full-cast-19200dc9" target="_blank" rel="noopener">The Inferno - MODERN ENGLISH</a>
@@ -188,7 +201,7 @@
         </div>
         <a class="ep-open" href="https://heritageplayhouse.substack.com/p/the-inferno-modern-english-full-cast-19200dc9" target="_blank" rel="noopener">Open<span class="sr-only"> The Inferno - MODERN ENGLISH on Substack</span></a>
       </li>
-      <li class="ep-row">
+      <li class="ep-row" data-date="2026-12-15">
         <span class="ep-num" aria-hidden="true">02</span>
         <div class="ep-info">
           <a class="ep-title" href="https://heritageplayhouse.substack.com/p/the-divine-comedy-of-dante-alighieri-ff2182bb" target="_blank" rel="noopener">The Divine Comedy of Dante Alighieri: The Inferno</a>
@@ -197,6 +210,57 @@
         <a class="ep-open" href="https://heritageplayhouse.substack.com/p/the-divine-comedy-of-dante-alighieri-ff2182bb" target="_blank" rel="noopener">Open<span class="sr-only"> The Divine Comedy of Dante Alighieri: The Inferno on Substack</span></a>
       </li>
     </ol>
+    <p class="list-empty" id="list-empty" hidden>No episodes match your search.</p>
+
+    <script>
+    (function () {
+      var list = document.querySelector(".ep-list");
+      if (!list) return;
+      var base = Array.prototype.slice.call(list.children);
+      var q = document.getElementById("list-q");
+      var sel = document.getElementById("list-sort");
+      var out = document.getElementById("list-count");
+      var empty = document.getElementById("list-empty");
+      var pad = String(base.length).length;
+      function titleOf(r) {
+        var t = r.querySelector(".ep-title");
+        return t ? t.textContent : r.textContent;
+      }
+      function apply() {
+        var term = (q.value || "").trim().toLowerCase();
+        var mode = sel.value;
+        var vis = base.filter(function (r) {
+          return !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+        });
+        if (mode === "old") {
+          vis.sort(function (a, b) {
+            return (a.dataset.date || "") < (b.dataset.date || "") ? -1 : 1;
+          });
+        } else if (mode === "az") {
+          vis.sort(function (a, b) { return titleOf(a).localeCompare(titleOf(b)); });
+        } else if (mode === "za") {
+          vis.sort(function (a, b) { return titleOf(b).localeCompare(titleOf(a)); });
+        }
+        var hidden = base.filter(function (r) { return vis.indexOf(r) === -1; });
+        vis.concat(hidden).forEach(function (r, i) {
+          if (i < vis.length) {
+            r.hidden = false;
+            r.querySelector(".ep-num").textContent =
+              String(i + 1).padStart(pad, "0");
+          } else {
+            r.hidden = true;
+          }
+          list.appendChild(r);
+        });
+        out.textContent = vis.length === base.length
+          ? base.length + " episodes"
+          : vis.length + " of " + base.length + " episodes";
+        empty.hidden = vis.length > 0;
+      }
+      q.addEventListener("input", apply);
+      sel.addEventListener("change", apply);
+    })();
+    </script>
   </section>
 <!-- /LIST:wisdom -->
 
