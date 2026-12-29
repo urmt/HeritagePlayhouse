@@ -140,6 +140,41 @@ POSTERS = {
                  "the fireplace, framed by red stage curtains."),
         "card": ("assets/family-card.jpg", 948, 533, ""),
     },
+    "mystery": {
+        "hero": ("assets/mystery-theater.jpg", 1000, 1000,
+                 "Mystery Theater artwork: a lantern-bearing detective studies footprints "
+                 "on a foggy cobblestone street as a horse-drawn carriage waits, framed by "
+                 "red stage curtains."),
+        "card": ("assets/mystery-card.jpg", 948, 533, ""),
+    },
+    "wisdom": {
+        "hero": ("assets/wisdom-theater.jpg", 1000, 1000,
+                 "Wisdom Theater artwork: a robed philosopher teaches a student over an "
+                 "open book, with an owl and the Parthenon at sunset, framed by red stage "
+                 "curtains."),
+        "card": ("assets/wisdom-card.jpg", 948, 533, ""),
+    },
+    "adventure": {
+        "hero": ("assets/adventure-theater.jpg", 1000, 1000,
+                 "Adventure Theater artwork: an explorer reads by a campfire beside a "
+                 "treasure chest in jungle temple ruins, with a sailing ship beyond, "
+                 "framed by red stage curtains."),
+        "card": ("assets/adventure-card.jpg", 948, 534, ""),
+    },
+    "scifi": {
+        "hero": ("assets/scifi-theater.jpg", 1000, 1000,
+                 "SciFi Theater artwork: two astronauts with a chrome rocket look out over "
+                 "an alien world of ringed planets and a domed city, framed by red stage "
+                 "curtains."),
+        "card": ("assets/scifi-card.jpg", 948, 533, ""),
+    },
+    "historical": {
+        "hero": ("assets/historical-theater.jpg", 1000, 1000,
+                 "Historical Theater artwork: a queen and an armored king study a map "
+                 "among courtiers on a castle balcony at sunset, framed by red stage "
+                 "curtains."),
+        "card": ("assets/historical-card.jpg", 948, 533, ""),
+    },
 }
 
 SPOTIFY = "https://open.spotify.com/show/2A19HsAGsNovNyLHvmzpLG"
@@ -289,12 +324,12 @@ def build_index() -> str:
 
   <section class="featured" aria-labelledby="featured-h">
     <div class="frame">
-      <img src="assets/featured-adventure-historical.jpg" width="1000" height="1000" loading="lazy"
-        alt="Adventure &amp; Historical Theater artwork: a cliff-top castle, a tall ship at sea and a lone rider at dusk, framed by red stage curtains.">
+      <img src="assets/featured-classic-books.jpg" width="1000" height="1000" loading="lazy"
+        alt="Classic Book Theater artwork: an open book glowing beneath a spotlight on stage, with a castle and a lone reader, framed by red stage curtains.">
     </div>
     <p class="eyebrow">Featured artwork</p>
-    <h2 id="featured-h" class="sr-only">Adventure &amp; Historical Theater</h2>
-    <p class="caption">Two theaters, one brushstroke &mdash; voyages of daring and the eras that shaped them.</p>
+    <h2 id="featured-h" class="sr-only">Classic Book Theater</h2>
+    <p class="caption">Classic books. New voices. Cinematic storytelling.</p>
   </section>
 
   <section class="showcase" aria-labelledby="example-h">
